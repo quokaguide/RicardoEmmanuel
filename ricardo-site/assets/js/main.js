@@ -1,0 +1,255 @@
+{
+  const S = window.SITE;
+  const root = document.body.dataset.root || "";
+  const img = (f) => `${root}assets/img/${f}`;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const label = (m) =>
+    m.client === m.title || m.client === S.name
+      ? esc(m.title)
+      : `${esc(m.client)} <i>“${esc(m.title)}”</i>`;
+
+  // Vimeo thumbnails, fetched once each
+  const cache = {};
+  const thumb = (id) =>
+    (cache[id] ||= fetch(
+      `https://vimeo.com/api/oembed.json?url=https://vimeo.com/${id}&width=1280`,
+    )
+      .then((r) => r.json())
+      .then((j) => j.thumbnail_url)
+      .catch(() => ""));
+
+  // Press kit email link
+  const pk = S.pressKit;
+  const pkMailto = `mailto:${S.email}?subject=${encodeURIComponent(pk.emailSubject)}&body=${encodeURIComponent(pk.emailBody)}`;
+  const pressKitHTML = () => `
+    <div class="pk">
+      <div class="box"><img src="${esc(img(pk.cover))}" alt="Press kit cover"></div>
+      <div>
+        <p class="mono accent">E.P.K</p>
+        <h2>${esc(pk.title)}</h2>
+        <p>${esc(pk.note)} Send a quick note and Ricardo will share it with you.</p>
+        <div class="row">
+          <a class="btn" href="${esc(pkMailto)}">Email for press kit →</a>
+          <button class="btn ghost" data-copy="${esc(S.email)}">Copy email</button>
+        </div>
+        <p class="mono muted small">${esc(S.email)}</p>
+      </div>
+    </div>`;
+
+  /* ── shared bits ── */
+  $$("[data-signoff]").forEach((el) => (el.textContent = S.signoff));
+  $$("[data-mail]").forEach((a) => {
+    a.href = `mailto:${S.email}`;
+    a.textContent = S.email;
+  });
+  $$("[data-ig]").forEach((a) => {
+    a.href = S.instagram.url;
+    a.textContent = S.instagram.handle;
+  });
+  $$("[data-li]").forEach((a) => (a.href = S.linkedin));
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    navigator.clipboard
+      ?.writeText(b.dataset.copy)
+      .then(() => {
+        const t = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = t), 1400);
+      })
+      .catch(() => {});
+  });
+
+  /* ── popup ── */
+  const ov = $("#overlay"),
+    body = $("#ovBody"),
+    title = $("#ovTitle");
+  const prev = $("#ovPrev"),
+    next = $("#ovNext");
+  let list = [],
+    idx = 0,
+    kind = "",
+    lastFocus;
+  const render = () => {
+    if (kind === "video") {
+      const m = list[idx];
+      title.innerHTML = label(m);
+      body.innerHTML = `<div class="player"><iframe src="https://player.vimeo.com/video/${esc(m.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&color=ff6a00" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(m.title)}"></iframe></div>`;
+    } else if (kind === "still") {
+      title.textContent = `Still ${idx + 1} / ${list.length}`;
+      body.innerHTML = `<img src="${esc(list[idx])}?format=2500w" alt="">`;
+    } else {
+      title.textContent = "Press Kit";
+      body.innerHTML = pressKitHTML();
+    }
+    if (prev)
+      prev.hidden = next.hidden = !(kind !== "presskit" && list.length > 1);
+  };
+  const open = (k, l = [], i = 0) => {
+    kind = k;
+    list = l;
+    idx = i;
+    lastFocus = document.activeElement;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    render();
+    $("#ovClose").focus();
+  };
+  const close = () => {
+    ov.hidden = true;
+    body.innerHTML = "";
+    document.body.style.overflow = "";
+    lastFocus?.focus();
+  };
+  const step = (d) => {
+    idx = (idx + d + list.length) % list.length;
+    render();
+  };
+  $("#ovClose").addEventListener("click", close);
+  prev?.addEventListener("click", () => step(-1));
+  next?.addEventListener("click", () => step(1));
+  document.addEventListener("keydown", (e) => {
+    if (ov.hidden) return;
+    if (e.key === "Escape") close();
+    if (kind !== "presskit" && list.length > 1) {
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    }
+  });
+
+  /* ══ HOME ══ */
+  if (document.body.classList.contains("home")) {
+    for (const [key, reel] of Object.entries(S.reels)) {
+      $(`[data-title="${key}"]`).textContent = reel.title;
+      const bg = $(`[data-bg="${key}"]`);
+      thumb(reel.vimeo).then((src) => {
+        if (src) bg.style.backgroundImage = `url("${src}")`;
+      });
+      // silent looping preview inside the frame
+      bg.innerHTML = `<iframe src="https://player.vimeo.com/video/${esc(reel.vimeo)}?background=1&muted=1&loop=1&autopause=0" allow="autoplay" tabindex="-1" title=""></iframe>`;
+      $(`[data-reel="${key}"]`).addEventListener("click", () =>
+        open("video", [reel], 0),
+      );
+    }
+    $$("[data-img]").forEach((el) => {
+      el.src = img(S[el.dataset.img].cover || S[el.dataset.img]);
+    });
+    $$("[data-extra]").forEach((a) => {
+      const x = S.extras[a.dataset.extra];
+      a.textContent = x.label;
+      if (x.href) {
+        a.href = x.href;
+        if (/^https?:/.test(x.href)) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+      }
+    });
+    $('[data-open="presskit"]').addEventListener("click", () =>
+      open("presskit"),
+    );
+
+    /* ── Orbit: boxes circle the photo slowly (desktop only) ── */
+    const board = $(".board");
+    // order around the circle: big, small, big, small…
+    const orbiters = [
+      "t-cd",
+      "t-remo",
+      "t-epk",
+      "t-story",
+      "t-dir",
+      "t-grass",
+    ].map((c) => $(".board ." + c));
+    const SECONDS_PER_LAP = 120; // bigger = slower
+    const wide = matchMedia("(min-width: 900px)");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let angle = 0,
+      paused = false,
+      last = performance.now();
+    orbiters.forEach((t) => {
+      t.addEventListener("mouseenter", () => (paused = true));
+      t.addEventListener("mouseleave", () => (paused = false));
+      t.addEventListener("focusin", () => (paused = true));
+      t.addEventListener("focusout", () => (paused = false));
+    });
+    const place = () => {
+      if (!wide.matches) {
+        orbiters.forEach((t) => (t.style.transform = ""));
+        return;
+      }
+      const W = board.clientWidth,
+        H = board.clientHeight;
+      const cx = W / 2,
+        cy = H * 0.47,
+        rx = W * 0.36,
+        ry = H * 0.31;
+      orbiters.forEach((t, i) => {
+        const a = angle + (i / orbiters.length) * Math.PI * 2 - Math.PI / 2;
+        const x = cx + rx * Math.cos(a) - t.offsetWidth / 2;
+        const y = cy + ry * Math.sin(a) - t.offsetHeight / 2;
+        t.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+    };
+    const frame = (now) => {
+      const dt = Math.min(now - last, 100);
+      last = now;
+      if (!paused && ov.hidden && !still.matches)
+        angle += (dt / 1000) * ((Math.PI * 2) / SECONDS_PER_LAP);
+      place();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  /* ══ HIDDEN PAGES ══ */
+  const page = document.body.dataset.page;
+
+  if (page === "motion") {
+    const grid = $("#motionGrid");
+    grid.innerHTML = S.motion
+      .map(
+        (m, i) => `
+      <figure>
+        <button class="box" data-i="${i}" aria-label="Play ${esc(m.title)}"><img alt="" loading="lazy"></button>
+        <figcaption class="cap"><span class="bar"></span><span class="mono accent">${label(m)} · ${m.year}</span></figcaption>
+      </figure>`,
+      )
+      .join("");
+    $$("button[data-i]", grid).forEach((b) => {
+      thumb(S.motion[+b.dataset.i].vimeo).then((src) => {
+        if (src) $("img", b).src = src;
+      });
+      b.addEventListener("click", () => open("video", S.motion, +b.dataset.i));
+    });
+  }
+
+  if (page === "stills") {
+    const grid = $("#stillsGrid");
+    grid.innerHTML = S.stills
+      .map(
+        (src, i) =>
+          `<button class="box" data-i="${i}" aria-label="Open still ${i + 1}"><img src="${esc(src)}?format=1000w" alt="" loading="lazy"></button>`,
+      )
+      .join("");
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (b) open("still", S.stills, +b.dataset.i);
+    });
+  }
+
+  if (page === "press-kit") $("#pressKitPage").innerHTML = pressKitHTML();
+}

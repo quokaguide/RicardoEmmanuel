@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ricardo Emmanuel — Creative Director</title>
+    <meta
+      name="description"
+      content="Ricardo Emmanuel — Los Angeles based creative director, executive producer and director."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@500;700;800&family=MedievalSharp&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="home" data-root="">
+    <main class="board" aria-label="Ricardo Emmanuel">
+      <header class="name">
+        <a href="./">Ricardo Emmanuel</a>
+        <p class="mono accent">Creative Director — Los Angeles</p>
+      </header>
+
+      <!-- Creative Director Reel -->
+      <figure class="tile t-cd">
+        <button
+          class="box video"
+          data-reel="creative"
+          aria-label="Play Creative Director Reel"
+        >
+          <span class="vid-bg" data-bg="creative"></span>
+          <span class="play mono">Play</span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent" data-title="creative"></span>
+        </figcaption>
+      </figure>
+
+      <!-- Press kit -->
+      <figure class="tile t-epk">
+        <button
+          class="box epk"
+          data-open="presskit"
+          aria-label="Preview press kit"
+        >
+          <img data-img="pressKit" alt="Press kit cover" />
+          <span class="epk-tag mono">E.P.K</span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent">Press Kit — on request</span>
+        </figcaption>
+      </figure>
+
+      <!-- Directors Reel -->
+      <figure class="tile t-dir">
+        <button
+          class="box video"
+          data-reel="director"
+          aria-label="Play Directors Reel"
+        >
+          <span class="vid-bg" data-bg="director"></span>
+          <span class="play mono">Play</span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent" data-title="director"></span>
+        </figcaption>
+      </figure>
+
+      <!-- Photo of me -->
+      <figure class="tile t-me">
+        <span class="box photo"
+          ><img data-img="photoOfMe" alt="Ricardo Emmanuel"
+        /></span>
+      </figure>
+
+      <!-- Small text boxes -->
+      <div class="tile t-remo"><a class="box note" data-extra="remo"></a></div>
+      <div class="tile t-story">
+        <a class="box note" data-extra="storytelling"></a>
+      </div>
+      <div class="tile t-grass">
+        <a class="box note" data-extra="grass"></a>
+      </div>
+
+      <p class="signoff" data-signoff></p>
+    </main>
+
+    <footer class="foot mono">
+      <a data-mail></a>
+      <a data-ig target="_blank" rel="noopener"></a>
+      <a data-li target="_blank" rel="noopener">LinkedIn</a>
+    </footer>
+
+    <!-- Popup: player / press kit -->
+    <div
+      class="overlay"
+      id="overlay"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ovTitle"
+    >
+      <div class="overlay-bar mono">
+        <span id="ovTitle"></span
+        ><button class="esc" id="ovClose">Close</button>
+      </div>
+      <div class="overlay-body" id="ovBody"></div>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

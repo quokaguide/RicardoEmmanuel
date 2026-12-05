@@ -148,9 +148,8 @@
     $$("[data-img]").forEach((el) => {
       el.src = img(S[el.dataset.img].cover || S[el.dataset.img]);
     });
-    $$("[data-extra]").forEach((a) => {
-      const x = S.extras[a.dataset.extra];
-      a.textContent = x.label;
+    // Labels go on [data-extra]; links go on the box ([data-extra-link], or the label itself if it's a link)
+    const linkUp = (a, x) => {
       if (x.href) {
         a.href = x.href;
         if (/^https?:/.test(x.href)) {
@@ -158,7 +157,15 @@
           a.rel = "noopener";
         }
       }
+    };
+    $$("[data-extra]").forEach((el) => {
+      const x = S.extras[el.dataset.extra];
+      el.textContent = x.label;
+      if (el.tagName === "A") linkUp(el, x);
     });
+    $$("[data-extra-link]").forEach((a) =>
+      linkUp(a, S.extras[a.dataset.extraLink]),
+    );
     $('[data-open="presskit"]').addEventListener("click", () =>
       open("presskit"),
     );

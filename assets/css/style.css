@@ -229,7 +229,7 @@ figure {
   margin: 0;
   text-align: center;
   color: var(--accent);
-  font: clamp(24px, 2.4vw, 40px)/1 var(--script);
+  font: 14px/1 var(--script); /* slightly smaller than the 12px orange captions look */
 }
 
 /* ══ ORBIT LAYOUT (all screen sizes) ══
@@ -350,7 +350,7 @@ figure {
   }
   .board .signoff {
     bottom: 3%;
-    font-size: 30px;
+    font-size: 11px;
   }
 }
 

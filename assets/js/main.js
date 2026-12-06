@@ -170,34 +170,37 @@
       open("presskit"),
     );
 
-    /* ── Orbit: boxes circle the photo slowly (desktop only) ── */
+    /* ── Orbit: boxes circle the photo slowly (all screen sizes) ── */
     const board = $(".board");
     const orbiters = ["t-cd", "t-epk", "t-dir", "t-grass"].map((c) =>
       $(".board ." + c),
     );
     const SECONDS_PER_LAP = 120; // bigger = slower
-    const wide = matchMedia("(min-width: 900px)");
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let angle = 0,
       paused = false,
       last = performance.now();
     orbiters.forEach((t) => {
-      t.addEventListener("mouseenter", () => (paused = true));
-      t.addEventListener("mouseleave", () => (paused = false));
-      t.addEventListener("focusin", () => (paused = true));
+      // pause while a mouse hovers a box, or a keyboard user tabs onto one
+      t.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "mouse") paused = true;
+      });
+      t.addEventListener("pointerleave", () => (paused = false));
+      t.addEventListener("focusin", (e) => {
+        if (e.target.matches(":focus-visible")) paused = true;
+      });
       t.addEventListener("focusout", () => (paused = false));
     });
     const place = () => {
-      if (!wide.matches) {
-        orbiters.forEach((t) => (t.style.transform = ""));
-        return;
-      }
       const W = board.clientWidth,
         H = board.clientHeight;
-      const cx = W / 2,
-        cy = H * 0.46,
-        rx = W * 0.34,
-        ry = H * 0.29;
+      // Oval size: wide and flat on desktop, narrow and tall on phones
+      const phone = W <= 600,
+        tablet = W <= 899;
+      const cx = W / 2;
+      const cy = H * (phone ? 0.5 : tablet ? 0.49 : 0.46);
+      const rx = W * (phone ? 0.31 : tablet ? 0.32 : 0.34);
+      const ry = H * (phone ? 0.3 : tablet ? 0.3 : 0.29);
       orbiters.forEach((t, i) => {
         const a = angle + (i / orbiters.length) * Math.PI * 2 - Math.PI / 2;
         const x = cx + rx * Math.cos(a) - t.offsetWidth / 2;

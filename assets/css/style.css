@@ -155,8 +155,11 @@ button.box:hover {
 }
 
 .epk {
-  aspect-ratio: 490 / 272;
+  aspect-ratio: 16 / 9;
   background: #111;
+}
+.epk img {
+  object-position: left center;
 }
 .epk-tag {
   position: absolute;
@@ -227,75 +230,125 @@ figure {
   font: clamp(24px, 2.4vw, 40px)/1 var(--script);
 }
 
-/* Desktop: pieces pinned where the sketch puts them */
-@media (min-width: 900px) {
-  .board {
-    height: max(100svh, 62vw);
-    min-height: 640px;
-  }
-  .name {
-    position: absolute;
-    left: 4%;
-    top: 5%;
-  }
-  /* Photo sits in the middle; the other boxes orbit it (positions set in main.js) */
-  .tile {
-    position: absolute;
-    left: 0;
-    top: 0;
-    will-change: transform;
-  }
-  .t-me {
-    left: 50%;
-    top: 47%;
-    width: 13%;
-    transform: translate(-50%, -50%);
-    will-change: auto;
-  }
-  .t-cd {
-    width: 22%;
-  }
-  .t-epk {
-    width: 21%;
-  }
-  .t-dir {
-    width: 21%;
-  }
-  .t-grass {
-    width: 21%;
-  }
-  .name {
-    z-index: 2;
-  }
-  .board .signoff {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 4%;
-  }
+/* ══ ORBIT LAYOUT (all screen sizes) ══
+   Photo sits in the middle; the four boxes circle it.
+   Their positions are set every frame in main.js. */
+.board {
+  height: max(100svh, 62vw);
+  min-height: 640px;
+}
+.name {
+  position: absolute;
+  left: 4%;
+  top: 5%;
+  z-index: 2;
+}
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.t-me {
+  left: 50%;
+  top: 47%;
+  width: 13%;
+  transform: translate(-50%, -50%);
+  will-change: auto;
+}
+/* All four orbiting boxes: same width, same 16:9 shape */
+.t-cd,
+.t-epk,
+.t-dir,
+.t-grass {
+  width: 21%;
+}
+.board .signoff {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4%;
 }
 
-/* Tablet / phone: stack in sketch order */
+/* Tablet */
 @media (max-width: 899px) {
   .board {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 16px;
-    align-content: start;
-    padding-top: 28px;
+    height: 100svh;
+    min-height: 620px;
   }
-  .name,
+  .t-me {
+    width: 20%;
+    top: 49%;
+  }
   .t-cd,
   .t-epk,
   .t-dir,
-  .signoff {
-    grid-column: 1 / -1;
+  .t-grass {
+    width: 30%;
+  }
+}
+
+/* Phone: smaller boxes, taller oval */
+@media (max-width: 600px) {
+  .board {
+    min-height: 640px;
+  }
+  .name {
+    left: 16px;
+    top: 18px;
+  }
+  .name a {
+    font-size: 20px;
+  }
+  .name p {
+    margin-top: 8px;
+    font-size: 10px;
   }
   .t-me {
-    grid-row: span 3;
+    width: 22%;
+    top: 49%;
   }
-  .signoff {
-    margin: 24px 0 8px;
+  .t-cd,
+  .t-epk,
+  .t-dir,
+  .t-grass {
+    width: 34%;
+  }
+  .box {
+    border-width: 2px;
+    border-radius: 10px;
+  }
+  .play {
+    left: 6px;
+    bottom: 6px;
+    padding: 3px 6px;
+    font-size: 9px;
+    border-width: 1.5px;
+  }
+  .epk-tag {
+    top: 6px;
+    right: 6px;
+    padding: 3px 6px;
+    font-size: 9px;
+  }
+  .cap {
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .cap .bar {
+    width: 22px;
+    height: 5px;
+  }
+  .cap .mono {
+    font-size: 9px;
+  }
+  .grass-label {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .board .signoff {
+    bottom: 3%;
+    font-size: 30px;
   }
 }
 

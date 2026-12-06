@@ -13,11 +13,12 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --ink: #111110;
-  --muted: #8a877f;
-  --line: #111110;
-  --surface: #f1efe9;
+  /* Default: dark. The camera button switches to the light colors below. */
+  --bg: #0b0b0a;
+  --ink: #ece8df;
+  --muted: #8f8b83;
+  --line: #ece8df;
+  --surface: #1a1a18;
   --accent: #ff6a00;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -228,7 +229,7 @@ figure {
   margin: 0;
   text-align: center;
   color: var(--accent);
-  font: clamp(12px, 1.4vw, 20px)/1 var(--script);
+  font: clamp(24px, 2.4vw, 40px)/1 var(--script);
 }
 
 /* ══ ORBIT LAYOUT (all screen sizes) ══
@@ -353,13 +354,13 @@ figure {
   }
 }
 
-/* ══ DARK MODE (camera button) ══ */
-html[data-theme="dark"] {
-  --bg: #0b0b0a;
-  --ink: #ece8df;
-  --muted: #8f8b83;
-  --line: #ece8df;
-  --surface: #1a1a18;
+/* ══ LIGHT MODE (camera button) ══ */
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --ink: #111110;
+  --muted: #8a877f;
+  --line: #111110;
+  --surface: #f1efe9;
 }
 body {
   transition:

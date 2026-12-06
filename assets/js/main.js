@@ -7,9 +7,9 @@
     rootEl.dataset.theme = t;
     if (meta) meta.content = t === "dark" ? "#0b0b0a" : "#ffffff";
   };
-  let saved = "light";
+  let saved = "dark"; // default is black
   try {
-    saved = localStorage.getItem(KEY) || "light";
+    saved = localStorage.getItem(KEY) || "dark";
   } catch (e) {}
   setTheme(saved);
 

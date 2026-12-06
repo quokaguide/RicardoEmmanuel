@@ -194,7 +194,7 @@ button.box:hover {
 }
 
 .grass {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
 }
 .grass-label {
   margin: 10px 0 0;
@@ -261,14 +261,8 @@ figure {
   .t-dir {
     width: 21%;
   }
-  .t-remo {
-    width: 9%;
-  }
-  .t-story {
-    width: 10%;
-  }
   .t-grass {
-    width: 13%;
+    width: 21%;
   }
   .name {
     z-index: 2;

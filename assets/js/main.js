@@ -172,15 +172,9 @@
 
     /* ── Orbit: boxes circle the photo slowly (desktop only) ── */
     const board = $(".board");
-    // order around the circle: big, small, big, small…
-    const orbiters = [
-      "t-cd",
-      "t-remo",
-      "t-epk",
-      "t-story",
-      "t-dir",
-      "t-grass",
-    ].map((c) => $(".board ." + c));
+    const orbiters = ["t-cd", "t-epk", "t-dir", "t-grass"].map((c) =>
+      $(".board ." + c),
+    );
     const SECONDS_PER_LAP = 120; // bigger = slower
     const wide = matchMedia("(min-width: 900px)");
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -201,9 +195,9 @@
       const W = board.clientWidth,
         H = board.clientHeight;
       const cx = W / 2,
-        cy = H * 0.47,
-        rx = W * 0.36,
-        ry = H * 0.31;
+        cy = H * 0.46,
+        rx = W * 0.34,
+        ry = H * 0.29;
       orbiters.forEach((t, i) => {
         const a = angle + (i / orbiters.length) * Math.PI * 2 - Math.PI / 2;
         const x = cx + rx * Math.cos(a) - t.offsetWidth / 2;

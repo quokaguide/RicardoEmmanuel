@@ -1,163 +1,118 @@
-{ /* ── Dark mode: camera button with a flash ── */ const KEY = "re-theme";
-const rootEl = document.documentElement; const meta =
-document.querySelector('meta[name="theme-color"]'); const setTheme = t => {
-rootEl.dataset.theme = t; if (meta) meta.content = t === "dark" ? "#0b0b0a" :
-"#ffffff"; }; let saved = "dark"; // default is black try { saved =
-localStorage.getItem(KEY) || "dark"; } catch (e) {} setTheme(saved); const cam =
-document.createElement("button"); cam.className = "cam"; const label = () =>
-cam.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? "Switch to
-light mode" : "Switch to dark mode"); label(); cam.innerHTML = `<svg
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linejoin="round"
-  aria-hidden="true"
->
-  <path
-    d="M3 8.5A1.5 1.5 0 0 1 4.5 7h3l1.6-2.2h5.8L16.5 7h3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"
-  />
-  <circle cx="12" cy="13" r="3.6" />
-  <circle class="bulb" cx="17.8" cy="10" r="1.1" stroke="none" /></svg
->`; const flash = document.createElement("div"); flash.className = "flash";
-document.body.append(cam, flash); const noMotion =
-matchMedia("(prefers-reduced-motion: reduce)").matches;
-cam.addEventListener("click", () => { const next = rootEl.dataset.theme ===
-"dark" ? "light" : "dark"; try { localStorage.setItem(KEY, next); } catch (e) {}
-if (noMotion) { setTheme(next); label(); return; } cam.classList.remove("snap");
-flash.classList.remove("go"); void flash.offsetWidth; // restart the animations
-cam.classList.add("snap"); flash.classList.add("go"); setTimeout(() => {
-setTheme(next); label(); }, 90); // switch while the screen is white }); } {
-const S = window.SITE; const root = document.body.dataset.root || ""; const img
-= f => `${root}assets/img/${f}`; const $ = (s, r = document) =>
-r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<":
-"&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); const label = m =>
-m.client === m.title || m.client === S.name ? esc(m.title) : `${esc(m.client)}
-<i>“${esc(m.title)}”</i>`; // Vimeo thumbnails, fetched once each const cache =
-{}; const thumb = id => cache[id] ||=
-fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${id}&width=1280`)
-.then(r => r.json()).then(j => j.thumbnail_url).catch(() => ""); // Press kit
-email link const pk = S.pressKit; const pkMailto =
-`mailto:${S.email}?subject=${encodeURIComponent(pk.emailSubject)}&body=${encodeURIComponent(pk.emailBody)}`;
-const pressKitHTML = () => `
-<div class="pk">
-  <div class="box">
-    <img src="${esc(img(pk.cover))}" alt="Press kit cover" />
-  </div>
-  <div>
-    <p class="mono accent">E.P.K</p>
-    <h2>${esc(pk.title)}</h2>
-    <p>${esc(pk.note)} Send a quick note and Ricardo will share it with you.</p>
-    <div class="row">
-      <a class="btn" href="${esc(pkMailto)}">Email for press kit →</a>
-      <button class="btn ghost" data-copy="${esc(S.email)}">Copy email</button>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ricardo Emmanuel — Creative Director</title>
+    <meta
+      name="description"
+      content="Ricardo Emmanuel — Los Angeles based creative director, executive producer and director."
+    />
+    <meta name="theme-color" content="#0b0b0a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@500;700;800&family=MedievalSharp&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="home" data-root="">
+    <main class="board" aria-label="Ricardo Emmanuel">
+      <header class="name">
+        <a href="./">Ricardo Emmanuel</a>
+        <p class="mono accent">Creative Director — Los Angeles</p>
+      </header>
+
+      <!-- Creative Director Reel -->
+      <figure class="tile t-cd">
+        <button
+          class="box video"
+          data-reel="creative"
+          aria-label="Play Creative Director Reel"
+        >
+          <span class="vid-bg" data-bg="creative"></span>
+          <span class="play mono">Play</span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent" data-title="creative"></span>
+        </figcaption>
+      </figure>
+
+      <!-- Press kit -->
+      <figure class="tile t-epk">
+        <button
+          class="box epk"
+          data-open="presskit"
+          aria-label="Preview press kit"
+        >
+          <img data-img="pressKit" alt="Press kit cover" />
+          <span class="epk-tag mono">E.P.K</span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent">Press Kit — on request</span>
+        </figcaption>
+      </figure>
+
+      <!-- Directors Reel -->
+      <figure class="tile t-dir">
+        <button
+          class="box video"
+          data-reel="director"
+          aria-label="Play Directors Reel"
+        >
+          <span class="vid-bg" data-bg="director"></span>
+          <span class="play mono">Play</span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent" data-title="director"></span>
+        </figcaption>
+      </figure>
+
+      <!-- Photo of me -->
+      <figure class="tile t-me">
+        <span class="box photo"
+          ><img data-img="photoOfMe" alt="Ricardo Emmanuel"
+        /></span>
+      </figure>
+
+      <!-- Touch Grass -->
+      <figure class="tile t-grass">
+        <a class="box grass" data-extra-link="grass"
+          ><img src="assets/img/touch-grass.jpg" alt="Grass"
+        /></a>
+        <figcaption class="grass-label" data-extra="grass"></figcaption>
+      </figure>
+
+      <p class="signoff" data-signoff></p>
+    </main>
+
+    <footer class="foot mono">
+      <a data-mail></a>
+      <a data-ig target="_blank" rel="noopener"></a>
+      <a data-li target="_blank" rel="noopener">LinkedIn</a>
+    </footer>
+
+    <!-- Popup: player / press kit -->
+    <div
+      class="overlay"
+      id="overlay"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ovTitle"
+    >
+      <div class="overlay-bar mono">
+        <span id="ovTitle"></span
+        ><button class="esc" id="ovClose">Close</button>
+      </div>
+      <div class="overlay-body" id="ovBody"></div>
     </div>
-    <p class="mono muted small">${esc(S.email)}</p>
-  </div>
-</div>
-`; /* ── shared bits ── */ $$("[data-signoff]").forEach(el => el.textContent =
-S.signoff); $$("[data-mail]").forEach(a => { a.href = `mailto:${S.email}`;
-a.textContent = S.email; }); $$("[data-ig]").forEach(a => { a.href =
-S.instagram.url; a.textContent = S.instagram.handle; });
-$$("[data-li]").forEach(a => a.href = S.linkedin);
-document.addEventListener("click", e => { const b =
-e.target.closest("[data-copy]"); if (!b) return;
-navigator.clipboard?.writeText(b.dataset.copy).then(() => { const t =
-b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = t,
-1400); }).catch(() => {}); }); /* ── popup ── */ const ov = $("#overlay"), body
-= $("#ovBody"), title = $("#ovTitle"); const prev = $("#ovPrev"), next =
-$("#ovNext"); let list = [], idx = 0, kind = "", lastFocus; const render = () =>
-{ if (kind === "video") { const m = list[idx]; title.innerHTML = label(m);
-body.innerHTML = `
-<div class="player">
-  <iframe
-    src="https://player.vimeo.com/video/${esc(m.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&color=ff6a00"
-    allow="autoplay; fullscreen; picture-in-picture"
-    allowfullscreen
-    title="${esc(m.title)}"
-  ></iframe>
-</div>
-`; } else if (kind === "still") { title.textContent = `Still ${idx + 1} /
-${list.length}`; body.innerHTML = `<img
-  src="${esc(list[idx])}?format=2500w"
-  alt=""
-/>`; } else { title.textContent = "Press Kit"; body.innerHTML = pressKitHTML();
-} if (prev) prev.hidden = next.hidden = !(kind !== "presskit" && list.length >
-1); }; const open = (k, l = [], i = 0) => { kind = k; list = l; idx = i;
-lastFocus = document.activeElement; ov.hidden = false;
-document.body.style.overflow = "hidden"; render(); $("#ovClose").focus(); };
-const close = () => { ov.hidden = true; body.innerHTML = "";
-document.body.style.overflow = ""; lastFocus?.focus(); }; const step = d => {
-idx = (idx + d + list.length) % list.length; render(); };
-$("#ovClose").addEventListener("click", close); prev?.addEventListener("click",
-() => step(-1)); next?.addEventListener("click", () => step(1));
-document.addEventListener("keydown", e => { if (ov.hidden) return; if (e.key ===
-"Escape") close(); if (kind !== "presskit" && list.length > 1) { if (e.key ===
-"ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); } }); /* ══ HOME ══
-*/ if (document.body.classList.contains("home")) { for (const [key, reel] of
-Object.entries(S.reels)) { $(`[data-title="${key}"]`).textContent = reel.title;
-const bg = $(`[data-bg="${key}"]`); thumb(reel.vimeo).then(src => { if (src)
-bg.style.backgroundImage = `url("${src}")`; }); // silent looping preview inside
-the frame bg.innerHTML = `<iframe
-  src="https://player.vimeo.com/video/${esc(reel.vimeo)}?background=1&muted=1&loop=1&autopause=0"
-  allow="autoplay"
-  tabindex="-1"
-  title=""
-></iframe
->`; $(`[data-reel="${key}"]`).addEventListener("click", () => open("video",
-[reel], 0)); } $$("[data-img]").forEach(el => { el.src =
-img(S[el.dataset.img].cover || S[el.dataset.img]); }); // Labels go on
-[data-extra]; links go on the box ([data-extra-link], or the label itself if
-it's a link) const linkUp = (a, x) => { if (x.href) { a.href = x.href; if
-(/^https?:/.test(x.href)) { a.target = "_blank"; a.rel = "noopener"; } } };
-$$("[data-extra]").forEach(el => { const x = S.extras[el.dataset.extra];
-el.textContent = x.label; if (el.tagName === "A") linkUp(el, x); });
-$$("[data-extra-link]").forEach(a => linkUp(a, S.extras[a.dataset.extraLink]));
-$('[data-open="presskit"]').addEventListener("click", () => open("presskit"));
-/* ── Orbit: boxes circle the photo slowly (all screen sizes) ── */ const board
-= $(".board"); const orbiters = ["t-cd", "t-epk", "t-dir", "t-grass"].map(c =>
-$(".board ." + c)); const SECONDS_PER_LAP = 120; // bigger = slower const still
-= matchMedia("(prefers-reduced-motion: reduce)"); let angle = 0, paused = false,
-last = performance.now(); orbiters.forEach(t => { // pause while a mouse hovers
-a box, or a keyboard user tabs onto one t.addEventListener("pointerenter", e =>
-{ if (e.pointerType === "mouse") paused = true; });
-t.addEventListener("pointerleave", () => paused = false);
-t.addEventListener("focusin", e => { if (e.target.matches(":focus-visible"))
-paused = true; }); t.addEventListener("focusout", () => paused = false); });
-const place = () => { const W = board.clientWidth, H = board.clientHeight; //
-Oval size: wide and flat on desktop, narrow and tall on phones const phone = W
-<= 600, tablet = W <= 899; const cx = W / 2; const cy = H * (phone ? 0.5 :
-tablet ? 0.49 : 0.46); const rx = W * (phone ? 0.31 : tablet ? 0.32 : 0.34);
-const ry = H * (phone ? 0.3 : tablet ? 0.3 : 0.29); orbiters.forEach((t, i) => {
-const a = angle + (i / orbiters.length) * Math.PI * 2 - Math.PI / 2; const x =
-cx + rx * Math.cos(a) - t.offsetWidth / 2; const y = cy + ry * Math.sin(a) -
-t.offsetHeight / 2; t.style.transform = `translate(${x.toFixed(1)}px,
-${y.toFixed(1)}px)`; }); }; const frame = now => { const dt = Math.min(now -
-last, 100); last = now; if (!paused && ov.hidden && !still.matches) angle += (dt
-/ 1000) * (Math.PI * 2 / SECONDS_PER_LAP); place();
-requestAnimationFrame(frame); }; requestAnimationFrame(frame); } /* ══ HIDDEN
-PAGES ══ */ const page = document.body.dataset.page; if (page === "motion") {
-const grid = $("#motionGrid"); grid.innerHTML = S.motion.map((m, i) => `
-<figure>
-  <button class="box" data-i="${i}" aria-label="Play ${esc(m.title)}">
-    <img alt="" loading="lazy" />
-  </button>
-  <figcaption class="cap">
-    <span class="bar"></span
-    ><span class="mono accent">${label(m)} · ${m.year}</span>
-  </figcaption>
-</figure>
-`).join(""); $$("button[data-i]", grid).forEach(b => {
-thumb(S.motion[+b.dataset.i].vimeo).then(src => { if (src) $("img", b).src =
-src; }); b.addEventListener("click", () => open("video", S.motion,
-+b.dataset.i)); }); } if (page === "stills") { const grid = $("#stillsGrid");
-grid.innerHTML = S.stills.map((src, i) => `<button
-  class="box"
-  data-i="${i}"
-  aria-label="Open still ${i + 1}"
->
-  <img src="${esc(src)}?format=1000w" alt="" loading="lazy" /></button
->`).join(""); grid.addEventListener("click", e => { const b =
-e.target.closest("button"); if (b) open("still", S.stills, +b.dataset.i); }); }
-if (page === "press-kit") $("#pressKitPage").innerHTML = pressKitHTML(); }
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

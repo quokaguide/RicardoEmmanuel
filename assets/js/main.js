@@ -1,4 +1,61 @@
 {
+  /* ── Dark mode: camera button with a flash ── */
+  const KEY = "re-theme";
+  const rootEl = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const setTheme = (t) => {
+    rootEl.dataset.theme = t;
+    if (meta) meta.content = t === "dark" ? "#0b0b0a" : "#ffffff";
+  };
+  let saved = "light";
+  try {
+    saved = localStorage.getItem(KEY) || "light";
+  } catch (e) {}
+  setTheme(saved);
+
+  const cam = document.createElement("button");
+  cam.className = "cam";
+  const label = () =>
+    cam.setAttribute(
+      "aria-label",
+      rootEl.dataset.theme === "dark"
+        ? "Switch to light mode"
+        : "Switch to dark mode",
+    );
+  label();
+  cam.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h3l1.6-2.2h5.8L16.5 7h3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>
+      <circle cx="12" cy="13" r="3.6"/>
+      <circle class="bulb" cx="17.8" cy="10" r="1.1" stroke="none"/>
+    </svg>`;
+  const flash = document.createElement("div");
+  flash.className = "flash";
+  document.body.append(cam, flash);
+
+  const noMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cam.addEventListener("click", () => {
+    const next = rootEl.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(KEY, next);
+    } catch (e) {}
+    if (noMotion) {
+      setTheme(next);
+      label();
+      return;
+    }
+    cam.classList.remove("snap");
+    flash.classList.remove("go");
+    void flash.offsetWidth; // restart the animations
+    cam.classList.add("snap");
+    flash.classList.add("go");
+    setTimeout(() => {
+      setTheme(next);
+      label();
+    }, 90); // switch while the screen is white
+  });
+}
+
+{
   const S = window.SITE;
   const root = document.body.dataset.root || "";
   const img = (f) => `${root}assets/img/${f}`;

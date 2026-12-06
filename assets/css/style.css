@@ -17,6 +17,7 @@
   --ink: #111110;
   --muted: #8a877f;
   --line: #111110;
+  --surface: #f1efe9;
   --accent: #ff6a00;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -101,7 +102,7 @@ button {
   overflow: hidden;
   border: 2.5px solid var(--line);
   border-radius: var(--radius);
-  background: #f1efe9;
+  background: var(--surface);
   transition:
     transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.35s;
@@ -147,8 +148,8 @@ button.box:hover {
   padding: 6px 9px;
   border-radius: 99px;
   background: #fff;
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: #111110;
+  border: 2px solid #111110;
 }
 .video:hover .play {
   background: var(--accent);
@@ -185,7 +186,7 @@ button.box:hover {
   padding: 14px 12px;
   min-height: 72px;
   font: 700 clamp(14px, 1.15vw, 17px)/1.1 var(--sans);
-  background: #fff;
+  background: var(--bg);
 }
 .note.blob {
   border-radius: 38% 46% 42% 50% / 50% 40% 54% 44%;
@@ -227,7 +228,7 @@ figure {
   margin: 0;
   text-align: center;
   color: var(--accent);
-  font: clamp(24px, 2.4vw, 40px)/1 var(--script);
+  font: clamp(12px, 1.4vw, 20px)/1 var(--script);
 }
 
 /* ══ ORBIT LAYOUT (all screen sizes) ══
@@ -352,6 +353,98 @@ figure {
   }
 }
 
+/* ══ DARK MODE (camera button) ══ */
+html[data-theme="dark"] {
+  --bg: #0b0b0a;
+  --ink: #ece8df;
+  --muted: #8f8b83;
+  --line: #ece8df;
+  --surface: #1a1a18;
+}
+body {
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.cam {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.25s,
+    color 0.25s;
+}
+.cam:hover {
+  transform: translateY(-2px) rotate(-6deg);
+  box-shadow: 4px 5px 0 var(--accent);
+}
+.cam svg {
+  width: 24px;
+  height: 24px;
+}
+.cam .bulb {
+  fill: var(--accent);
+}
+.cam.snap {
+  animation: snap 0.35s ease;
+}
+@keyframes snap {
+  40% {
+    transform: scale(0.86);
+  }
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  pointer-events: none;
+  opacity: 0;
+}
+.flash.go {
+  animation: flash 0.7s ease-out;
+}
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+body .page-top {
+  padding-right: 84px;
+}
+@media (max-width: 600px) {
+  .cam {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+  .cam svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
 /* ══ FOOTER ══ */
 .foot {
   display: flex;
@@ -432,7 +525,7 @@ figure {
   margin-top: 28px;
 }
 .pk .box {
-  aspect-ratio: 490 / 272;
+  aspect-ratio: 16 / 9;
   background: #111;
 }
 .pk h2 {
@@ -465,7 +558,7 @@ figure {
   box-shadow: 4px 5px 0 var(--ink);
 }
 .btn.ghost {
-  background: #fff;
+  background: var(--bg);
   color: var(--ink);
 }
 .pk .row {
@@ -483,7 +576,7 @@ figure {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: #fff;
+  background: var(--bg);
   display: grid;
   grid-template-rows: auto 1fr;
 }
@@ -505,7 +598,7 @@ figure {
 }
 .esc:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
 }
 .overlay-body {
   display: grid;
@@ -543,7 +636,7 @@ figure {
   transform: translateY(-50%);
   padding: 14px 12px;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
 }
 .ov-nav.prev {
   left: 0;

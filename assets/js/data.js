@@ -49,7 +49,7 @@ window.SITE = {
     tagline: "A storyteller, when it all boils down.",
     bio: [
       "Ricardo Emmanuel is a Los Angeles-based creative director, and director. His work sits where music, fashion, sport and internet culture meet, for Nike, Jordan, Amazon Music, Jack Daniel's, Cadillac, MLB and Instagram, among others.",
-      "He works as a hybrid. He writes the idea, builds the team, directs the shoot and produces it through delivery. Today he currently leads social creative for Amazon Music and Amazon Music Latin at Movement Strategy.",
+      "He works as a hybrid. He writes the idea, builds the team, directs the shoot and produces it through delivery.",
     ],
   },
 

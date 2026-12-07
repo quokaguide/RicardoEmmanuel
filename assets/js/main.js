@@ -244,6 +244,9 @@
     const orbiters = ["t-cd", "t-epk", "t-clients", "t-dir", "t-grass"].map(
       (c) => $(".board ." + c),
     );
+    const meTile = $(".board .t-me .photo"),
+      meCap = $(".board .t-me .cap"),
+      nameEl = $(".board .name");
     const SECONDS_PER_LAP = 120; // bigger = slower
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let angle = 0,
@@ -270,10 +273,72 @@
       const cy = H * (phone ? 0.5 : tablet ? 0.49 : 0.45);
       const rx = W * (phone ? 0.33 : tablet ? 0.32 : 0.34);
       const ry = H * (phone ? 0.32 : tablet ? 0.3 : 0.315);
+      // The area the boxes must stay out of: the photo plus the line under it, with a gap
+      const b = board.getBoundingClientRect();
+      const r1 = meTile.getBoundingClientRect(),
+        r2 = meCap.getBoundingClientRect();
+      const gap = phone ? 10 : 16;
+      const keep = {
+        l: Math.min(r1.left, r2.left) - b.left - gap,
+        r: Math.max(r1.right, r2.right) - b.left + gap,
+        t: Math.min(r1.top, r2.top) - b.top - gap,
+        bt: Math.max(r1.bottom, r2.bottom) - b.top + gap,
+      };
+      const hits = (x, y, w, h) =>
+        x < keep.r && x + w > keep.l && y < keep.bt && y + h > keep.t;
+      const kx = (keep.l + keep.r) / 2,
+        ky = (keep.t + keep.bt) / 2;
+      // Your name in the top-left corner is off-limits too
+      const rn = nameEl.getBoundingClientRect();
+      const nameBottom = rn.bottom - b.top + gap,
+        nameRight = rn.right - b.left + gap;
+      const placed = [];
+
       orbiters.forEach((t, i) => {
+        const w = t.offsetWidth,
+          h = t.offsetHeight;
         const a = angle + (i / orbiters.length) * Math.PI * 2 - Math.PI / 2;
-        const x = cx + rx * Math.cos(a) - t.offsetWidth / 2;
-        const y = cy + ry * Math.sin(a) - t.offsetHeight / 2;
+        let x = cx + rx * Math.cos(a) - w / 2;
+        let y = cy + ry * Math.sin(a) - h / 2;
+        // If a box would cover the photo or its caption, slide it straight outward until it's clear
+        if (hits(x, y, w, h)) {
+          let dx = x + w / 2 - kx,
+            dy = y + h / 2 - ky;
+          const len = Math.hypot(dx, dy) || 1;
+          dx /= len;
+          dy /= len;
+          for (let n = 0; n < 300 && hits(x, y, w, h); n++) {
+            x += dx * 2;
+            y += dy * 2;
+          }
+        }
+        // Keep it on screen; if that pushes it back over the photo, move it up or down instead
+        x = Math.min(Math.max(x, 6), W - w - 6);
+        if (hits(x, y, w, h)) y = y + h / 2 < ky ? keep.t - h : keep.bt;
+        if (x < nameRight && y < nameBottom) {
+          // slide right past the name if there's room, otherwise drop below it
+          if (!hits(nameRight, y, w, h) && nameRight + w < W - 6) x = nameRight;
+          else y = nameBottom;
+        }
+        // Don't land on a box that's already placed: step down (or up) past it
+        for (const p of placed) {
+          if (
+            x < p.x + p.w + gap &&
+            x + w + gap > p.x &&
+            y < p.y + p.h + gap &&
+            y + h + gap > p.y
+          ) {
+            const down = p.y + p.h + gap,
+              up = p.y - h - gap;
+            y =
+              (Math.abs(down - y) <= Math.abs(up - y) &&
+                !hits(x, down, w, h)) ||
+              hits(x, up, w, h)
+                ? down
+                : up;
+          }
+        }
+        placed.push({ x, y, w, h });
         t.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       });
     };

@@ -299,7 +299,7 @@ figure {
 /* Phone: smaller boxes, taller oval */
 @media (max-width: 600px) {
   .board {
-    min-height: 640px;
+    min-height: 680px;
   }
   .name {
     left: 16px;
@@ -313,7 +313,7 @@ figure {
     font-size: 10px;
   }
   .t-me {
-    width: 22%;
+    width: 20%;
     top: 49%;
   }
   .t-cd,
@@ -321,7 +321,7 @@ figure {
   .t-clients,
   .t-dir,
   .t-grass {
-    width: 31%;
+    width: 29%;
   }
   .t-me .cap {
     max-width: 29vw;

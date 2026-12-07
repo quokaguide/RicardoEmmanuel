@@ -44,6 +44,41 @@ window.SITE = {
 
   photoOfMe: "photo-of-me.jpg", // in assets/img/
 
+  // Text under the center photo, and the About page it opens (/about)
+  about: {
+    tagline: "A storyteller, when it all boils down.",
+    bio: [
+      "Ricardo Emmanuel is a Los Angeles-based creative director, and director. His work sits where music, fashion, sport and internet culture meet, for Nike, Jordan, Amazon Music, Jack Daniel's, Cadillac, MLB and Instagram, among others.",
+      "He works as a hybrid. He writes the idea, builds the team, directs the shoot and produces it through delivery. Today he currently leads social creative for Amazon Music and Amazon Music Latin at Movement Strategy.",
+    ],
+  },
+
+  // "Selected Clients" box on the home page
+  clients: [
+    "Amazon Music",
+    "Cadillac",
+    "Capitol Records",
+    "Clarks",
+    "Dior",
+    "Facebook",
+    "Footlocker",
+    "Highsnobiety",
+    "Hypebeast",
+    "Instagram",
+    "Jack Daniels",
+    "Jordan",
+    "Lyft",
+    "Lenovo",
+    "MLB",
+    "Merit",
+    "Native Son",
+    "Nike",
+    "Paper Magazine",
+    "Reebok",
+    "Usher",
+    "Woodford Reserve",
+  ],
+
   // Small text boxes on the home page. Add an `href` to make one a link.
   extras: {
     grass: { label: "“Touch Grass”", href: "" },

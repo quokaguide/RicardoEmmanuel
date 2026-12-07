@@ -149,12 +149,15 @@
     } else if (kind === "still") {
       title.textContent = `Still ${idx + 1} / ${list.length}`;
       body.innerHTML = `<img src="${esc(list[idx])}?format=2500w" alt="">`;
+    } else if (kind === "clients") {
+      title.textContent = "Selected Clients";
+      body.innerHTML = `<ul class="client-list">${S.clients.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`;
     } else {
       title.textContent = "Press Kit";
       body.innerHTML = pressKitHTML();
     }
-    if (prev)
-      prev.hidden = next.hidden = !(kind !== "presskit" && list.length > 1);
+    const single = kind === "presskit" || kind === "clients";
+    if (prev) prev.hidden = next.hidden = !(!single && list.length > 1);
   };
   const open = (k, l = [], i = 0) => {
     kind = k;
@@ -182,7 +185,7 @@
   document.addEventListener("keydown", (e) => {
     if (ov.hidden) return;
     if (e.key === "Escape") close();
-    if (kind !== "presskit" && list.length > 1) {
+    if (kind !== "presskit" && kind !== "clients" && list.length > 1) {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     }
@@ -227,10 +230,19 @@
       open("presskit"),
     );
 
+    // Tagline under the photo
+    $$("[data-tagline]").forEach((el) => (el.textContent = S.about.tagline));
+
+    // Selected Clients box: the list is written twice so it can roll in a loop on phones
+    const names = S.clients.map(esc).join(" · ");
+    $("[data-clients]").innerHTML =
+      `<span class="clients-list">${names}</span><span class="clients-list dup" aria-hidden="true">${names}</span>`;
+    $('[data-open="clients"]').addEventListener("click", () => open("clients"));
+
     /* ── Orbit: boxes circle the photo slowly (all screen sizes) ── */
     const board = $(".board");
-    const orbiters = ["t-cd", "t-epk", "t-dir", "t-grass"].map((c) =>
-      $(".board ." + c),
+    const orbiters = ["t-cd", "t-epk", "t-clients", "t-dir", "t-grass"].map(
+      (c) => $(".board ." + c),
     );
     const SECONDS_PER_LAP = 120; // bigger = slower
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -255,9 +267,9 @@
       const phone = W <= 600,
         tablet = W <= 899;
       const cx = W / 2;
-      const cy = H * (phone ? 0.5 : tablet ? 0.49 : 0.46);
-      const rx = W * (phone ? 0.31 : tablet ? 0.32 : 0.34);
-      const ry = H * (phone ? 0.3 : tablet ? 0.3 : 0.29);
+      const cy = H * (phone ? 0.5 : tablet ? 0.49 : 0.45);
+      const rx = W * (phone ? 0.33 : tablet ? 0.32 : 0.34);
+      const ry = H * (phone ? 0.32 : tablet ? 0.3 : 0.315);
       orbiters.forEach((t, i) => {
         const a = angle + (i / orbiters.length) * Math.PI * 2 - Math.PI / 2;
         const x = cx + rx * Math.cos(a) - t.offsetWidth / 2;
@@ -313,4 +325,14 @@
   }
 
   if (page === "press-kit") $("#pressKitPage").innerHTML = pressKitHTML();
+
+  if (page === "about") {
+    $("#aboutPage").innerHTML = `
+      <div class="box photo"><img src="${esc(img(S.photoOfMe))}" alt="Ricardo Emmanuel"></div>
+      <div class="about-text">
+        <h1>${esc(S.about.tagline)}</h1>
+        ${S.about.bio.map((p) => `<p>${esc(p)}</p>`).join("")}
+        <p class="mono"><a class="accent" href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>
+      </div>`;
+  }
 }

@@ -72,11 +72,32 @@
         </figcaption>
       </figure>
 
-      <!-- Photo of me -->
+      <!-- Photo of me (opens the About page) -->
       <figure class="tile t-me">
-        <span class="box photo"
+        <a class="box photo" href="about/" aria-label="About Ricardo"
           ><img data-img="photoOfMe" alt="Ricardo Emmanuel"
-        /></span>
+        /></a>
+        <figcaption class="cap">
+          <a class="cap-link" href="about/"
+            ><span class="bar"></span
+            ><span class="mono accent" data-tagline></span
+          ></a>
+        </figcaption>
+      </figure>
+
+      <!-- Selected Clients -->
+      <figure class="tile t-clients">
+        <button
+          class="box clients"
+          data-open="clients"
+          aria-label="See selected clients"
+        >
+          <span class="clients-roll" data-clients></span>
+        </button>
+        <figcaption class="cap">
+          <span class="bar"></span
+          ><span class="mono accent">Selected Clients</span>
+        </figcaption>
       </figure>
 
       <!-- Touch Grass -->

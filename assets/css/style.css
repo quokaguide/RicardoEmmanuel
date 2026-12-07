@@ -31,6 +31,10 @@
   box-sizing: border-box;
   min-width: 0;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
   background: var(--bg);
@@ -290,9 +294,6 @@ figure {
   .t-grass {
     width: 30%;
   }
-  .clients-list {
-    font-size: 9px;
-  }
 }
 
 /* Phone: smaller boxes, taller oval */
@@ -357,20 +358,7 @@ figure {
     margin-top: 6px;
     font-size: 13px;
   }
-  .clients {
-    padding: 6px 8px;
-  }
-  .clients-roll {
-    animation: roll 18s linear infinite;
-  }
-  .clients-list {
-    font-size: 8px;
-    line-height: 1.45;
-  }
-  .clients-list.dup {
-    display: block;
-    padding-top: 1.45em;
-  }
+
   .board .signoff {
     bottom: 3%;
     font-size: 11px;
@@ -470,18 +458,22 @@ body .page-top {
 }
 
 /* ══ SELECTED CLIENTS BOX ══ */
+/* Text scales with the box, so the list looks the same on every screen size */
+.t-clients {
+  container-type: inline-size;
+}
 .clients {
   aspect-ratio: 16 / 9;
   background: var(--surface);
   text-align: left;
-  padding: 12px 14px;
+  padding: 4cqw 4.6cqw;
 }
 .clients-roll {
   display: block;
 }
 .clients-list {
   display: block;
-  font: 11px/1.5 var(--mono);
+  font: 3.6cqw/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--ink);
@@ -557,12 +549,6 @@ body .page-top {
   }
   .about .photo {
     max-width: 320px;
-  }
-}
-
-@keyframes roll {
-  to {
-    transform: translateY(-50%);
   }
 }
 
